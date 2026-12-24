@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>GermAIn — Allemand Industrie Musicale</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --success: #10b981;
+      --danger: #f43f5e;
+      --warning: #f59e0b;
+      /* Code couleur mémoire visuelle articles allemands */
+      --der: #38bdf8;
+      --die: #fb7185;
+      --das: #34d399;
+      --pl: #fbbf24;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      line-height: 1.5;
+    }
+    body.in-session { padding-bottom: 24px; }
+
+    .container { max-width: 600px; margin: 0 auto; padding: 16px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 0 18px;
+    }
+    .logo { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; }
+    .logo span { color: var(--success); }
+    .level-badge {
+      background: var(--surface-light); color: var(--primary);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    }
+    .icon-btn {
+      background: var(--surface); border: 1px solid #334155; color: var(--text);
+      width: 40px; height: 40px; border-radius: 12px; font-size: 1.2rem;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+
+    .card {
+      background: var(--surface); border-radius: 18px; padding: 18px;
+      margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.06);
+    }
+    .btn {
+      width: 100%; border: none; border-radius: 14px; padding: 14px 18px;
+      font-size: 1rem; font-weight: 700; cursor: pointer; transition: transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #0f172a; }
+    .btn-secondary { background: var(--surface-light); color: var(--text); }
+    .btn-success { background: var(--success); color: #052e16; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-ghost { background: transparent; color: var(--muted); border: 1px solid #334155; }
+    .btn-sm { padding: 8px 12px; font-size: 0.85rem; width: auto; border-radius: 10px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .big-grade {
+      font-size: 2.8rem; font-weight: 900; line-height: 1;
+      padding: 8px 18px; border-radius: 16px; display: inline-block;
+    }
+    .grade-A, .grade-B { background: rgba(16,185,129,0.18); color: #34d399; }
+    .grade-C, .grade-D { background: rgba(244,63,94,0.18); color: #fb7185; }
+    .grade-none { background: var(--surface-light); color: var(--muted); }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .badge {
+      padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .badge-strong { background: rgba(16,185,129,0.18); color: #34d399; border: 1px solid rgba(16,185,129,0.4); }
+    .badge-weak {
+      background: rgba(244,63,94,0.18); color: #fb7185;
+      border: 1px solid rgba(244,63,94,0.5); cursor: pointer;
+    }
+
+    .progress-bar {
+      height: 10px; background: var(--bg); border-radius: 999px; overflow: hidden; margin: 10px 0;
+    }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--success)); transition: width 0.3s; }
+
+    /* Articles colorés */
+    .art-der { color: var(--der); font-weight: 800; }
+    .art-die { color: var(--die); font-weight: 800; }
+    .art-das { color: var(--das); font-weight: 800; }
+    .art-pl  { color: var(--pl);  font-weight: 800; }
+
+    .backup-banner {
+      background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.4);
+      color: #fde68a; border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.88rem;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(15,23,42,0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid #334155;
+      display: flex; justify-content: space-around; padding: 8px 0 12px; z-index: 50;
+    }
+    body.in-session .bottom-nav { display: none; }
+    .nav-item {
+      background: none; border: none; color: var(--muted);
+      font-size: 0.78rem; font-weight: 600; display: flex; flex-direction: column;
+      align-items: center; gap: 3px; cursor: pointer; padding: 4px 16px;
+    }
+    .nav-item.active { color: var(--primary); }
+    .nav-icon { font-size: 1.35rem; }
+
+    /* Forms & Inputs */
+    input, select, textarea {
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid #334155; border-radius: 12px; padding: 12px;
+      font-size: 1rem; margin-bottom: 10px; font-family: inherit;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+
+    /* Vocab cards */
+    .vocab-item {
+      background: var(--surface); border-radius: 14px; padding: 14px;
+      margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.06);
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    }
+    .vocab-word { font-size: 1.15rem; font-weight: 700; }
+    .vocab-fr { color: #cbd5e1; font-size: 0.95rem; margin-top: 2px; }
+    .vocab-meta { font-size: 0.75rem; color: var(--muted); margin-top: 6px; display: flex; gap: 8px; align-items: center; }
+    .mastery-dots { display: inline-flex; gap: 3px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #334155; }
+    .dot.on { background: var(--success); }
+
+    /* Session UI */
+    .session-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;
+    }
+    .feedback-box {
+      border-radius: 14px; padding: 14px; margin-top: 14px; font-size: 0.95rem;
+    }
+    .feedback-ok { background: rgba(16,185,129,0.16); border: 1px solid var(--success); color: #d1fae5; }
+    .feedback-ko { background: rgba(244,63,94,0.16); border: 1px solid var(--danger); color: #ffe4e6; }
+
+    .choice-btn {
+      width: 100%; text-align: left; background: var(--bg); color: var(--text);
+      border: 1px solid #334155; border-radius: 12px; padding: 13px 14px;
+      font-size: 0.98rem; margin-bottom: 8px; cursor: pointer;
+    }
+    .choice-btn.selected { border-color: var(--primary); background: rgba(56,189,248,0.12); }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="container" id="app"></div>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="home" onclick="navigate('home')">
+      <span class="nav-icon">🏠</span><span>Accueil</span>
+    </button>
+    <button class="nav-item" data-tab="vocab" onclick="navigate('vocab')">
+      <span class="nav-icon">📚</span><span>Vocabulaire</span>
+    </button>
+    <button class="nav-item" data-tab="quiz" onclick="navigate('quiz')">
+      <span class="nav-icon">🎯</span><span>Quizz</span>
+    </button>
+  </nav>
+
+<script>
+// =========================================================
+// 1. DONNÉES PÉDAGOGIQUES (4 PALIERS B2+ -> C2, 15 min)
+// =========================================================
+const PALIERS = [
+  { id: 1, name: "Palier 1 — B2+", desc: "Bases contrats, distribution digitale & mails pros" },
+  { id: 2, name: "Palier 2 — C1.1", desc: "Publishing, GEMA/GVL, royalties & calls visio" },
+  { id: 3, name: "Palier 3 — C1.2", desc: "Migrations CMS, réallocations Q4 & TVA intragroupe" },
+  { id: 4, name: "Palier 4 — C2", desc: "Négociation avancée, nuances & jargon label 2026" }
+];
+
+const LESSONS = [
+  {
+    id: "L1", palier: 1, title: "Contrats de distribution & signatures",
+    memo: [
+      { article: "der", word: "Vertriebsvertrag", fr: "contrat de distribution", note: "Pl: die Vertriebsverträge" },
+      { article: "die", word: "Umsatzsteuer-ID", fr: "numéro de TVA intracommunautaire", note: "Souvent abrégé USt-IdNr." },
+      { article: "der", word: "Vorschuss", fr: "avance financière", note: "Verrechnung = recoupment" },
+      { article: "das", word: "Masterrecht", fr: "droit sur le master / enregistrement", note: "Pl: die Masterrechte" },
+      { article: "die", word: "Freigabe", fr: "validation / feu vert", note: "ex: zur Unterschrift freigeben" }
+    ],
+    grammarTip: "B2 → C1 : Après « da » (puisque) ou « obwohl » (bien que), le verbe conjugué passe toujours à la fin de la proposition subordonnée.",
+    exercises: [
+      {
+        type: "write", skill: "grammaire",
+        prompt: "Complétez la phrase d'email (place du verbe après « da ») :\n« Da alle Unterlagen vorliegen, ___ wir den Vertrag heute zur Unterschrift freigeben. »",
+        answer: "können",
+        alt: ["koennen"],
+        explanation: "Dans la proposition principale qui suit une subordonnée en tête, le verbe conjugué (« können ») se place en 2ᵉ position (inversion verbe-sujet)."
+      },
+      {
+        type: "write", skill: "vocabulaire",
+        prompt: "Comment dit-on « contrat de distribution » en allemand (avec l'article) ?",
+        answer: "der Vertriebsvertrag",
+        alt: ["Vertriebsvertrag"],
+        explanation: "« der Vertrieb » = la distribution, « der Vertrag » = le contrat. Le nom composé prend toujours le genre du dernier mot (masculin : der)."
+      },
+      {
+        type: "listen", skill: "vocabulaire",
+        audioText: "Bitte senden Sie uns die Umsatzsteuer-ID, damit wir den Vertrag freigeben können.",
+        prompt: "Écoutez la phrase : que demande l'interlocuteur ?",
+        choices: [
+          "Le numéro de TVA intracommunautaire pour valider le contrat",
+          "Une baisse de l'avance financière sur le prochain EP",
+          "Le transfert du catalogue vidéo vers un autre CMS"
+        ],
+        correctIdx: 0,
+        fallbackPrompt: "Que signifie « die Umsatzsteuer-ID » dans un contrat ?",
+        explanation: "« Umsatzsteuer-ID » (USt-IdNr.) désigne le numéro de TVA intracommunautaire indispensable avant la mise en signature."
+      },
+      {
+        type: "speak", skill: "conjugaison",
+        targetText: "Wir können den Vertrag heute freigeben.",
+        prompt: "Prononcez à voix haute (ou passez en mode écrit si vous êtes en mobilité) :",
+        fallbackPrompt: "Conjuguez « können » à la 1ʳᵉ personne du pluriel au présent : « Wir ___ den Vertrag heute freigeben. »",
+        fallbackAnswer: "können",
+        explanation: "Avec « wir », le modal « können » reste à l'infinitif et l'autre verbe (« freigeben ») se place en fin de phrase."
+      }
+    ]
+  },
+  {
+    id: "L2", palier: 1, title: "Migration CMS YouTube & Revenus AVOD",
+    memo: [
+      { article: "die", word: "Umsatzabgrenzung", fr: "reconnaissance du revenu (revenue recognition)", note: "Pro-rata = anteilig" },
+      { article: "der", word: "Rückgang", fr: "baisse / recul", note: "ex: ein Umsatzrückgang" },
+      { article: "die", word: "Abweichung", fr: "écart / variance", note: "negative Abweichung" },
+      { article: "die", word: "Übertragung", fr: "transfert / migration", note: "Eigentumsübertragung = transfert de propriété" },
+      { article: "das", word: "Reporting", fr: "reporting (Denglisch courant)", note: "Pl: die Reportings" }
+    ],
+    grammarTip: "Passif d'action (Vorgangspassiv) : « werden » + participe II. Très utilisé dans les emails pro allemands (ex: « Die Daten wurden übertragen » = les données ont été transférées).",
+    exercises: [
+      {
+        type: "write", skill: "conjugaison",
+        prompt: "Mettez au passif passé (Präteritum) :\n« Der Katalog ___ im Oktober erfolgreich übertragen. »",
+        answer: "wurde",
+        alt: [],
+        explanation: "Pour le passif au prétérit (très courant à l'écrit pro), on utilise « wurde » (singulier) + participe II (« übertragen »)."
+      },
+      {
+        type: "listen", skill: "vocabulaire",
+        audioText: "Im Vergleich zum September sehen wir im Oktober einen deutlichen Umsatzrückgang bei den Art-Tracks.",
+        prompt: "Quel constat est fait dans cet audio ?",
+        choices: [
+          "Une nette baisse des revenus Art-Track en octobre par rapport à septembre",
+          "Une hausse des vues payantes en septembre",
+          "Un bug technique confirmé pendant la migration vidéo"
+        ],
+        correctIdx: 0,
+        fallbackPrompt: "Que signifie « ein deutlicher Umsatzrückgang » ?",
+        explanation: "« im Vergleich zu » = par rapport à ; « deutlicher Umsatzrückgang » = nette baisse du chiffre d'affaires/des revenus."
+      },
+      {
+        type: "speak", skill: "grammaire",
+        targetText: "Der Umsatz wird anteilig nach dem Übertragungsdatum berechnet.",
+        prompt: "Prononcez cette phrase de call visio :",
+        fallbackPrompt: "Traduisez « au pro-rata » en allemand (mot vu dans la fiche) :",
+        fallbackAnswer: "anteilig",
+        explanation: "« anteilig » est le terme pro exact pour « au pro-rata » (sur la base de la date de transfert)."
+      }
+    ]
+  },
+  {
+    id: "L3", palier: 1, title: "Avenant tripartite & Réallocation Q4",
+    memo: [
+      { article: "der", word: "Nachtrag", fr: "avenant au contrat", note: "dreiseitiger Nachtrag = 3-party amendment" },
+      { article: "die", word: "Umverteilung", fr: "réallocation / redistribution", note: "Einnahmenumverteilung" },
+      { article: "das", word: "Quartal", fr: "trimestre", note: "im vierten Quartal (Q4)" },
+      { article: "die", word: "Abstimmung", fr: "alignement / validation commune", note: "ex: nach Abstimmung mit..." },
+      { article: "die", word: "Vergütung", fr: "rémunération / redevance", note: "Angemessene Vergütung" }
+    ],
+    grammarTip: "Jargon 2026 des labels (trentenaires) : « lass uns kurz syncen » (faisons un quick sync), « fein damit » (je suis OK avec ça), « auf dem Schirm haben » (avoir en tête/sous le radar).",
+    exercises: [
+      {
+        type: "write", skill: "vocabulaire",
+        prompt: "Comment dit-on « avenant » en allemand (avec l'article) ?",
+        answer: "der Nachtrag",
+        alt: ["Nachtrag"],
+        explanation: "« der Nachtrag » est le terme juridique exact pour un avenant à un contrat existant."
+      },
+      {
+        type: "listen", skill: "vocabulaire",
+        audioText: "Nach unserer kurzen Abstimmung schlage ich vor, dass wir einen dreiseitigen Nachtrag für Q4 vorbereiten.",
+        prompt: "Que propose l'interlocuteur ?",
+        choices: [
+          "Préparer un avenant tripartite pour le Q4 suite à leur alignement",
+          "Annuler le contrat de distribution avant la fin de l'année",
+          "Décaler le call visio à la semaine prochaine"
+        ],
+        correctIdx: 0,
+        fallbackPrompt: "Que signifie « ein dreiseitiger Nachtrag » ?",
+        explanation: "« dreiseitig » = tripartite (3 parties) ; « Abstimmung » = alignement."
+      },
+      {
+        type: "speak", skill: "conjugaison",
+        targetText: "Ich habe das Thema für nächste Woche auf dem Schirm.",
+        prompt: "Expression courante en call : prononcez à voix haute :",
+        fallbackPrompt: "Complétez l'expression : « Ich habe das auf dem ___. » (j'ai ça en tête / sous le radar)",
+        fallbackAnswer: "Schirm",
+        explanation: "« etwas auf dem Schirm haben » est l'expression idiomatique par excellence dans les équipes musique/tech en Allemagne."
+      }
+    ]
+  },
+  {
+    id: "L4", palier: 1, title: "Publishing, GEMA & Droits mécaniques",
+    memo: [
+      { article: "der", word: "Verlagsvertrag", fr: "contrat d'édition musicale", note: "Pl: die Verlagsverträge" },
+      { article: "die", word: "Leistungsschutzrechte", fr: "droits voisins", note: "GVL en Allemagne" },
+      { article: "das", word: "Urheberrecht", fr: "droit d'auteur", note: "GEMA en Allemagne" },
+      { article: "die", word: "Ausschüttung", fr: "répartition / versement des droits", note: "ex: GEMA-Ausschüttung" },
+      { article: "die", word: "Lizenzierung", fr: "licensing / concession de licence", note: "Lizenzgeber / Lizenznehmer" }
+    ],
+    grammarTip: "Distinction clé en Allemagne : la **GEMA** gère les droits d'auteur (*Urheberrecht*), la **GVL** gère les droits voisins (*Leistungsschutzrechte*) des labels et artistes-interprètes.",
+    exercises: [
+      {
+        type: "write", skill: "vocabulaire",
+        prompt: "Quelle société allemande gère les droits voisins (Leistungsschutzrechte) ? (4 lettres ou 3 lettres)",
+        answer: "GVL",
+        alt: [],
+        explanation: "La GVL (Gesellschaft zur Verwertung von Leistungsschutzrechten) est l'équivalent allemand de la SCPP/SPPF/Adami."
+      },
+      {
+        type: "listen", skill: "vocabulaire",
+        audioText: "Die mechanischen Vervielfältigungsrechte werden im Normalfall über den Verlagsvertrag abgedeckt.",
+        prompt: "Que précise cette phrase ?",
+        choices: [
+          "Les droits de reproduction mécanique sont normalement couverts par le contrat d'édition",
+          "Le contrat d'édition ne couvre que les concerts en Allemagne",
+          "Les avances ne sont jamais récupérables sur le streaming"
+        ],
+        correctIdx: 0,
+        fallbackPrompt: "Que signifie « die mechanischen Vervielfältigungsrechte » ?",
+        explanation: "« mechanische Vervielfältigungsrechte » = droits de reproduction mécanique."
+      },
+      {
+        type: "speak", skill: "grammaire",
+        targetText: "Wir prüfen die Abrechnung für das letzte Quartal.",
+        prompt: "Prononcez cette phrase :",
+        fallbackPrompt: "Complétez : « Wir ___ die Abrechnung. » (nous vérifions le décompte)",
+        fallbackAnswer: "prüfen",
+        explanation: "« prüfen » (vérifier/contrôler) + accusatif (« die Abrechnung » = le décompte de royalties)."
+      }
+    ]
+  }
+];
+
+// =========================================================
+// 2. GESTION DE L'ÉTAT & SAUVEGARDE LOCALE (localStorage)
+// =========================================================
+const STORAGE_KEY = "germain_state_v1";
+
+function defaultState() {
+  return {
+    palier: 1,
+    completedLessons: [], // ["L1", ...]
+    gradesHistory: [],    // [{ date, lessonId, global, vocab, gram, conj }]
+    vocab: [
+      { id: "v1", article: "der", word: "Bandübernahmevertrag", fr: "contrat de licence / master", source: "base", mastery: 1 },
+      { id: "v2", article: "die", word: "Verrechnung", fr: "recoupment / compensation de l'avance", source: "base", mastery: 1 },
+      { id: "v3", article: "die", word: "Abrechnung", fr: "décompte de royalties", source: "base", mastery: 2 }
+    ],
+    activeSession: null,  // Pause / reprise automatique
+    lastBackupDate: null,
+    weakSkillsResetAtPalier: 1
+  };
+}
+
+let state = loadState();
+let currentTab = "home";
+let quizState = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+  } catch (e) {
+    return defaultState();
+  }
+}
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+// =========================================================
+// 3. SYNTHÈSE VOCALE (de-DE) & VIBRATION
+// =========================================================
+function speakDE(text) {
+  if (!('speechSynthesis' in window)) return alert("Synthèse vocale non supportée sur ce navigateur.");
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "de-DE";
+  u.rate = 0.92;
+  const voices = window.speechSynthesis.getVoices();
+  const deVoice = voices.find(v => v.lang.startsWith("de"));
+  if (deVoice) u.voice = deVoice;
+  window.speechSynthesis.speak(u);
+}
+
+function haptic(ok) {
+  if (navigator.vibrate) navigator.vibrate(ok ? 40 : [60, 40, 60]);
+}
+
+// =========================================================
+// 4. CALCUL DES MOYENNES (A à D) & COMPÉTENCES
+// =========================================================
+const GRADE_VAL = { A: 4, B: 3, C: 2, D: 1 };
+const VAL_GRADE = (v) => v >= 3.5 ? "A" : v >= 2.5 ? "B" : v >= 1.5 ? "C" : "D";
+const PCT_GRADE = (pct) => pct >= 90 ? "A" : pct >= 75 ? "B" : pct >= 50 ? "C" : "D";
+
+function computeStats() {
+  const hist = state.gradesHistory;
+  if (!hist.length) return { global: null, skills: {} };
+  const avg = (arr) => arr.length ? VAL_GRADE(arr.reduce((a,b)=>a+b,0)/arr.length) : null;
+  const gArr = hist.map(h => GRADE_VAL[h.global]);
+  const skillMap = { vocabulaire: "Vocabulaire", grammaire: "Grammaire", conjugaison: "Conjugaison" };
+  const skills = {};
+  Object.keys(skillMap).forEach(k => {
+    const vals = hist.filter(h => h[k]).map(h => GRADE_VAL[h[k]]);
+    if (vals.length) skills[k] = { label: skillMap[k], grade: avg(vals) };
+  });
+  return { global: avg(gArr), skills };
+}
+
+function needsWeeklyBackup() {
+  if (!state.lastBackupDate) return true;
+  const last = new Date(state.lastBackupDate);
+  const now = new Date();
+  const diffDays = (now - last) / (1000 * 60 * 60 * 24);
+  return diffDays >= 7;
+}
+
+// =========================================================
+// 5. NAVIGATION & RENDU PRINCIPAL
+// =========================================================
+function navigate(tab) {
+  currentTab = tab;
+  document.body.classList.remove("in-session");
+  document.querySelectorAll(".nav-item").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tab);
+  });
+  render();
+}
+
+function render() {
+  const app = document.getElementById("app");
+  if (state.activeSession && currentTab === "session") {
+    document.body.classList.add("in-session");
+    app.innerHTML = renderSession();
+    return;
+  }
+  document.body.classList.remove("in-session");
+  if (currentTab === "home") app.innerHTML = renderHome();
+  else if (currentTab === "vocab") app.innerHTML = renderVocab();
+  else if (currentTab === "quiz") app.innerHTML = renderQuiz();
+  else if (currentTab === "settings") app.innerHTML = renderSettings();
+  else if (currentTab === "revision") app.innerHTML = renderRevision();
+}
+
+// =========================================================
+// 6. VUE ACCUEIL (DASHBOARD)
+// =========================================================
+function getNextLesson() {
+  return LESSONS.find(l => !state.completedLessons.includes(l.id)) || LESSONS[0];
+}
+
+function renderHome() {
+  const stats = computeStats();
+  const nextLesson = getNextLesson();
+  const remaining = Math.max(0, 6 - (state.completedLessons.length % 6));
+  const pct = Math.min(100, Math.round(((state.completedLessons.length % 6) / 6) * 100));
+
+  const strong = Object.values(stats.skills).filter(s => s.grade === "A" || s.grade === "B");
+  const weak = Object.entries(stats.skills).filter(([_, s]) => s.grade === "C" || s.grade === "D");
+
+  const hasPaused = Boolean(state.activeSession);
+  const pausedMin = hasPaused ? Math.max(1, 15 - (state.activeSession.step * 3)) : 15;
+
+  return `
+    <header>
+      <div>
+        <div class="logo">Germ<span>AI</span>n</div>
+        <div class="level-badge">${PALIERS[state.palier - 1].name}</div>
+      </div>
+      <button class="icon-btn" onclick="navigate('settings')" title="Réglages">⚙️</button>
+    </header>
+
+    ${needsWeeklyBackup() ? `
+      <div class="backup-banner">
+        <span>💾 Sauvegarde hebdomadaire recommandée</span>
+        <button class="btn btn-sm" style="background:#f59e0b;color:#0f172a;" onclick="exportBackup()">Sauvegarder</button>
+      </div>
+    ` : ""}
+
+    <div class="card" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-color: rgba(56,189,248,0.35);">
+      <div class="muted" style="margin-bottom:4px;">${hasPaused ? "Session en pause" : "Prochaine leçon · 15 min"}</div>
+      <div style="font-size:1.25rem;font-weight:800;margin-bottom:14px;">${nextLesson.title}</div>
+      <button class="btn btn-primary" onclick="${hasPaused ? "resumeSession()" : `startSession('${nextLesson.id}')`}">
+        ${hasPaused ? `▶ Reprendre la leçon (~${pausedMin} min restantes)` : "▶ Leçon du jour (15 min)"}
+      </button>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div class="muted">Moyenne générale</div>
+          <div style="font-size:0.9rem;color:#cbd5e1;margin-top:2px;">${state.gradesHistory.length} session(s) réalisée(s)</div>
+        </div>
+        <div class="big-grade ${stats.global ? `grade-${stats.global}` : "grade-none"}">
+          ${stats.global || "–"}
+        </div>
+      </div>
+
+      ${strong.length ? `
+        <div style="margin-top:14px;">
+          <div class="muted" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.5px;">Points forts (A / B)</div>
+          <div class="badges">
+            ${strong.map(s => `<span class="badge badge-strong">✓ ${s.label} (${s.grade})</span>`).join("")}
+          </div>
+        </div>
+      ` : ""}
+
+      ${weak.length ? `
+        <div style="margin-top:14px;">
+          <div class="muted" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.5px;">Axes d'amélioration (C / D) — cliquer pour réviser</div>
+          <div class="badges">
+            ${weak.map(([k, s]) => `<button class="badge badge-weak" onclick="navigate('revision')">⚡ ${s.label} (${s.grade}) →</button>`).join("")}
+          </div>
+        </div>
+      ` : ""}
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;font-size:0.9rem;">
+        <strong>Progression vers le prochain palier</strong>
+        <span style="color:var(--primary);font-weight:700;">${remaining} leçon(s) restante(s)</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="muted">${PALIERS[state.palier - 1].desc}</div>
+    </div>
+
+    <div class="grid-2">
+      <button class="btn btn-secondary" onclick="navigate('quiz')">🎯 Quizz Vocabulaire</button>
+      <button class="btn btn-secondary" onclick="navigate('vocab')">📚 Mon Vocabulaire</button>
+    </div>
+  `;
+}
+
+// =========================================================
+// 7. VUE SESSION (15 MIN) — PAUSE, SKIP ORAL/ÉCOUTE, A-D
+// =========================================================
+function startSession(lessonId) {
+  const lesson = LESSONS.find(l => l.id === lessonId);
+  // Ajoute automatiquement les mots de la leçon dans Mon Vocabulaire (sans doublons)
+  lesson.memo.forEach(m => {
+    const exists = state.vocab.some(v => v.word.toLowerCase() === m.word.toLowerCase());
+    if (!exists) {
+      state.vocab.unshift({
+        id: "v_" + Date.now() + Math.random().toString(36).slice(2,6),
+        article: m.article, word: m.word, fr: m.fr, source: "leçon", mastery: 1
+      });
+    }
+  });
+  state.activeSession = {
+    lessonId,
+    step: 0, // 0 = memo, 1..N = exercices, N+1 = bilan
+    answers: [],
+    fallbackMode: false,
+    feedback: null
+  };
+  saveState();
+  currentTab = "session";
+  render();
+}
+
+function resumeSession() {
+  currentTab = "session";
+  render();
+}
+
+function exitSessionConfirm() {
+  if (confirm("Sauvegarder votre avancement et quitter la session ?")) {
+    saveState();
+    navigate("home");
+  }
+}
+
+function renderSession() {
+  const s = state.activeSession;
+  const lesson = LESSONS.find(l => l.id === s.lessonId);
+  const totalSteps = lesson.exercises.length + 1;
+  const pct = Math.min(100, Math.round((s.step / totalSteps) * 100));
+
+  // Bilan de fin
+  if (s.step > lesson.exercises.length) {
+    const score = s.answers.filter(a => a.ok).length;
+    const globalGrade = PCT_GRADE((score / lesson.exercises.length) * 100);
+    return `
+      <div class="session-top">
+        <button class="icon-btn" onclick="navigate('home')">✕</button>
+        <strong>Session terminée</strong>
+        <span style="width:40px;"></span>
+      </div>
+      <div class="card" style="text-align:center;padding:28px 18px;">
+        <div class="muted">Note de la séance</div>
+        <div class="big-grade grade-${globalGrade}" style="margin:14px 0;font-size:3.6rem;">${globalGrade}</div>
+        <div style="font-size:1.1rem;font-weight:700;">${score} / ${lesson.exercises.length} bonnes réponses</div>
+        <p class="muted" style="margin-top:8px;">
+          ${globalGrade === "A" || globalGrade === "B"
+            ? "Excellent travail ! Le palier continue de se débloquer."
+            : "Notions ajoutées dans votre section Révision (en rouge sur l'accueil)."}
+        </p>
+        <button class="btn btn-primary" style="margin-top:16px;" onclick="finishSession()">Retour à l'accueil</button>
+      </div>
+    `;
+  }
+
+  // Étape 0 : Rappel visuel
+  if (s.step === 0) {
+    return `
+      <div class="session-top">
+        <button class="icon-btn" onclick="exitSessionConfirm()">✕</button>
+        <div style="flex:1;"><div class="progress-bar" style="margin:0;"><div class="progress-fill" style="width:${pct}%"></div></div></div>
+        <span class="muted">Mémo</span>
+      </div>
+      <div class="card">
+        <div class="level-badge" style="margin-bottom:8px;">Rappel visuel · 3 min</div>
+        <h2 style="margin:4px 0 14px;">${lesson.title}</h2>
+        ${lesson.memo.map(m => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #334155;">
+            <div>
+              <div style="font-size:1.1rem;font-weight:700;">
+                <span class="art-${m.article}">${m.article}</span> ${m.word}
+              </div>
+              <div class="muted">${m.fr} ${m.note ? `· ${m.note}` : ""}</div>
+            </div>
+            <button class="icon-btn" onclick="speakDE('${m.article} ${m.word}')">🔊</button>
+          </div>
+        `).join("")}
+        <div style="background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.3);padding:12px;border-radius:12px;margin-top:14px;font-size:0.9rem;">
+          <strong>Point grammaire B2 → C2 :</strong> ${lesson.grammarTip}
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="nextSessionStep()">Passer aux exercices →</button>
+    `;
+  }
+
+  // Exercices 1..N
+  const ex = lesson.exercises[s.step - 1];
+  const isFallback = s.fallbackMode && (ex.type === "listen" || ex.type === "speak");
+
+  let bodyHtml = "";
+  if (ex.type === "write" || isFallback) {
+    bodyHtml = `
+      <div class="level-badge" style="margin-bottom:8px;">${isFallback ? "Mode écrit (sans micro/son)" : "Exercice écrit"} · ${ex.skill}</div>
+      <p style="font-size:1.05rem;white-space:pre-line;">${isFallback ? ex.fallbackPrompt : ex.prompt}</p>
+      <input id="ex-input" type="text" placeholder="Tapez votre réponse en allemand..." ${s.feedback ? "disabled" : ""} />
+      ${!s.feedback ? `<button class="btn btn-primary" onclick="submitWrite()">Valider</button>` : ""}
+    `;
+  } else if (ex.type === "listen") {
+    bodyHtml = `
+      <div class="level-badge" style="margin-bottom:8px;">Écoute · ${ex.skill}</div>
+      <p style="font-size:1.05rem;">${ex.prompt}</p>
+      <button class="btn btn-secondary" style="margin-bottom:12px;" onclick="speakDE('${ex.audioText.replace(/'/g,"\\'")}')">🔊 Écouter l'extrait en allemand</button>
+      ${ex.choices.map((c, idx) => `
+        <button class="choice-btn" ${s.feedback ? "disabled" : ""} onclick="submitChoice(${idx})">${c}</button>
+      `).join("")}
+      ${!s.feedback ? `<button class="btn btn-ghost btn-sm" style="margin-top:8px;" onclick="enableFallback()">Passer l'écoute (mode écrit)</button>` : ""}
+    `;
+  } else if (ex.type === "speak") {
+    bodyHtml = `
+      <div class="level-badge" style="margin-bottom:8px;">Expression orale · ${ex.skill}</div>
+      <p style="font-size:1.05rem;">${ex.prompt}</p>
+      <div class="card" style="background:var(--bg);font-size:1.2rem;font-weight:700;text-align:center;">
+        « ${ex.targetText} »
+        <div style="margin-top:8px;"><button class="btn btn-ghost btn-sm" onclick="speakDE('${ex.targetText.replace(/'/g,"\\'")}')">🔊 Écouter le modèle</button></div>
+      </div>
+      ${!s.feedback ? `
+        <button class="btn btn-primary" onclick="startSpeechCheck()">🎙️ Parler au micro</button>
+        <button class="btn btn-ghost btn-sm" style="margin-top:10px;" onclick="enableFallback()">Passer l'oral (mode écrit)</button>
+      ` : ""}
+    `;
+  }
+
+  return `
+    <div class="session-top">
+      <button class="icon-btn" onclick="exitSessionConfirm()">✕</button>
+      <div style="flex:1;"><div class="progress-bar" style="margin:0;"><div class="progress-fill" style="width:${pct}%"></div></div></div>
+      <span class="muted">${s.step}/${lesson.exercises.length}</span>
+    </div>
+    <div class="card">
+      ${bodyHtml}
+      ${s.feedback ? `
+        <div class="feedback-box ${s.feedback.ok ? "feedback-ok" : "feedback-ko"}">
+          <strong>${s.feedback.ok ? "✅ Correct !" : "❌ À retravailler"}</strong>
+          <div style="margin-top:4px;">${s.feedback.msg}</div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:12px;" onclick="nextSessionStep()">Continuer →</button>
+      ` : ""}
+    </div>
+  `;
+}
+
+function enableFallback() {
+  state.activeSession.fallbackMode = true;
+  saveState();
+  render();
+}
+
+function submitWrite() {
+  const s = state.activeSession;
+  const lesson = LESSONS.find(l => l.id === s.lessonId);
+  const ex = lesson.exercises[s.step - 1];
+  const val = (document.getElementById("ex-input").value || "").trim().toLowerCase();
+  const target = (s.fallbackMode && ex.fallbackAnswer ? ex.fallbackAnswer : ex.answer).toLowerCase();
+  const alts = (ex.alt || []).map(a => a.toLowerCase());
+  const ok = val === target || alts.includes(val);
+  haptic(ok);
+  s.answers.push({ skill: ex.skill, ok });
+  s.feedback = { ok, msg: ok ? ex.explanation : `Réponse attendue : « ${s.fallbackMode && ex.fallbackAnswer ? ex.fallbackAnswer : ex.answer} ». ${ex.explanation}` };
+  saveState();
+  render();
+}
+
+function submitChoice(idx) {
+  const s = state.activeSession;
+  const lesson = LESSONS.find(l => l.id === s.lessonId);
+  const ex = lesson.exercises[s.step - 1];
+  const ok = idx === ex.correctIdx;
+  haptic(ok);
+  s.answers.push({ skill: ex.skill, ok });
+  s.feedback = { ok, msg: ex.explanation };
+  saveState();
+  render();
+}
+
+function startSpeechCheck() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    alert("Reconnaissance vocale non disponible sur ce navigateur — bascule en mode écrit.");
+    return enableFallback();
+  }
+  const s = state.activeSession;
+  const lesson = LESSONS.find(l => l.id === s.lessonId);
+  const ex = lesson.exercises[s.step - 1];
+  const rec = new SR();
+  rec.lang = "de-DE";
+  rec.onresult = (e) => {
+    const spoken = e.results[0][0].transcript.toLowerCase();
+    const keyWords = ex.targetText.toLowerCase().replace(/[.,!?]/g,"").split(" ");
+    const hits = keyWords.filter(w => spoken.includes(w)).length;
+    const ok = hits >= Math.ceil(keyWords.length * 0.6);
+    haptic(ok);
+    s.answers.push({ skill: ex.skill, ok });
+    s.feedback = { ok, msg: `Entendu : « ${spoken} ». ${ex.explanation}` };
+    saveState();
+    render();
+  };
+  rec.onerror = () => enableFallback();
+  rec.start();
+}
+
+function nextSessionStep() {
+  state.activeSession.step += 1;
+  state.activeSession.feedback = null;
+  state.activeSession.fallbackMode = false;
+  saveState();
+  render();
+}
+
+function finishSession() {
+  const s = state.activeSession;
+  const lesson = LESSONS.find(l => l.id === s.lessonId);
+  const score = s.answers.filter(a => a.ok).length;
+  const globalGrade = PCT_GRADE((score / lesson.exercises.length) * 100);
+  const bySkill = (sk) => {
+    const arr = s.answers.filter(a => a.skill === sk);
+    if (!arr.length) return null;
+    return PCT_GRADE((arr.filter(a => a.ok).length / arr.length) * 100);
+  };
+  state.gradesHistory.push({
+    date: new Date().toISOString(),
+    lessonId: s.lessonId,
+    global: globalGrade,
+    vocabulaire: bySkill("vocabulaire"),
+    grammaire: bySkill("grammaire"),
+    conjugaison: bySkill("conjugaison")
+  });
+  if (!state.completedLessons.includes(s.lessonId)) state.completedLessons.push(s.lessonId);
+  state.activeSession = null;
+  saveState();
+  navigate("home");
+}
+
+// =========================================================
+// 8. VUE MON VOCABULAIRE (AJOUT, DOUBLONS, MODIF, AUDIO)
+// =========================================================
+let editingId = null;
+
+function renderVocab() {
+  return `
+    <header>
+      <div class="logo" style="font-size:1.35rem;">Mon Vocabulaire (${state.vocab.length})</div>
+      <button class="icon-btn" onclick="navigate('settings')">⚙️</button>
+    </header>
+
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:8px;">${editingId ? "Modifier le mot" : "Ajouter un mot / une expression"}</div>
+      <div class="grid-2">
+        <select id="v-art">
+          <option value="der">der (bleu)</option>
+          <option value="die">die (rose)</option>
+          <option value="das">das (vert)</option>
+          <option value="pl">pluriel (ambre)</option>
+        </select>
+        <input id="v-word" type="text" placeholder="Mot allemand" />
+      </div>
+      <input id="v-fr" type="text" placeholder="Traduction en français" />
+      <div id="v-warn" class="muted" style="color:var(--warning);margin-bottom:8px;"></div>
+      <button class="btn btn-primary" onclick="saveVocab()">${editingId ? "Mettre à jour" : "+ Ajouter"}</button>
+      ${editingId ? `<button class="btn btn-ghost btn-sm" style="margin-top:8px;" onclick="cancelEdit()">Annuler</button>` : ""}
+    </div>
+
+    ${state.vocab.map(v => `
+      <div class="vocab-item">
+        <div style="flex:1;">
+          <div class="vocab-word"><span class="art-${v.article}">${v.article}</span> ${v.word}</div>
+          <div class="vocab-fr">${v.fr}</div>
+          <div class="vocab-meta">
+            <span>${v.source}</span>
+            <span class="mastery-dots">
+              ${[1,2,3,4,5].map(n => `<span class="dot ${n <= v.mastery ? "on" : ""}"></span>`).join("")}
+            </span>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="icon-btn" onclick="speakDE('${v.article} ${v.word.replace(/'/g,"\\'")}')">🔊</button>
+          <button class="icon-btn" onclick="editVocab('${v.id}')">✏️</button>
+          <button class="icon-btn" onclick="deleteVocab('${v.id}')">🗑️</button>
+        </div>
+      </div>
+    `).join("")}
+  `;
+}
+
+function saveVocab() {
+  const article = document.getElementById("v-art").value;
+  const word = (document.getElementById("v-word").value || "").trim();
+  const fr = (document.getElementById("v-fr").value || "").trim();
+  const warn = document.getElementById("v-warn");
+  if (!word || !fr) { warn.textContent = "Merci de renseigner le mot et sa traduction."; return; }
+
+  const dup = state.vocab.find(v => v.word.toLowerCase() === word.toLowerCase() && v.id !== editingId);
+  if (dup) {
+    warn.textContent = `⚠️ Ce mot existe déjà dans votre liste (« ${dup.word} »).`;
+    return;
+  }
+
+  if (editingId) {
+    const idx = state.vocab.findIndex(v => v.id === editingId);
+    if (idx >= 0) state.vocab[idx] = { ...state.vocab[idx], article, word, fr };
+    editingId = null;
+  } else {
+    state.vocab.unshift({ id: "v_" + Date.now(), article, word, fr, source: "manuel", mastery: 1 });
+  }
+  saveState();
+  render();
+}
+
+function editVocab(id) {
+  editingId = id;
+  render();
+  const v = state.vocab.find(x => x.id === id);
+  if (v) {
+    document.getElementById("v-art").value = v.article;
+    document.getElementById("v-word").value = v.word;
+    document.getElementById("v-fr").value = v.fr;
+  }
+}
+function cancelEdit() { editingId = null; render(); }
+function deleteVocab(id) {
+  if (!confirm("Supprimer ce mot de votre vocabulaire ?")) return;
+  state.vocab = state.vocab.filter(v => v.id !== id);
+  saveState();
+  render();
+}
+
+// =========================================================
+// 9. VUE QUIZZ VOCABULAIRE ALÉATOIRE PONDÉRÉ
+// =========================================================
+function pickWeightedWord() {
+  const pool = [];
+  state.vocab.forEach(v => {
+    const weight = Math.max(1, 6 - v.mastery); // Non maîtrisés sortent jusqu'à 5x plus
+    for (let i = 0; i < weight; i++) pool.push(v);
+  });
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function renderQuiz() {
+  if (!state.vocab.length) {
+    return `<div class="card">Ajoutez d'abord des mots dans « Mon Vocabulaire » ou terminez une leçon.</div>`;
+  }
+  if (!quizState) {
+    const target = pickWeightedWord();
+    const others = state.vocab.filter(v => v.id !== target.id).sort(() => 0.5 - Math.random()).slice(0, 2);
+    const choices = [target, ...others].sort(() => 0.5 - Math.random());
+    quizState = { target, choices, answered: null };
+  }
+  const q = quizState;
+  return `
+    <header>
+      <div class="logo" style="font-size:1.35rem;">Quizz Vocabulaire</div>
+      <span class="level-badge">Aléatoire pondéré</span>
+    </header>
+    <div class="card" style="text-align:center;">
+      <div class="muted">Que signifie ce terme ?</div>
+      <div style="font-size:1.7rem;font-weight:800;margin:14px 0;">
+        <span class="art-${q.target.article}">${q.target.article}</span> ${q.target.word}
+      </div>
+      <button class="btn btn-ghost btn-sm" style="margin-bottom:14px;" onclick="speakDE('${q.target.article} ${q.target.word.replace(/'/g,"\\'")}')">🔊 Écouter</button>
+      ${q.choices.map(c => `
+        <button class="choice-btn" ${q.answered ? "disabled" : ""} onclick="answerQuiz('${c.id}')">${c.fr}</button>
+      `).join("")}
+      ${q.answered ? `
+        <div class="feedback-box ${q.answered.ok ? "feedback-ok" : "feedback-ko"}">
+          <strong>${q.answered.ok ? "✅ Bonne réponse !" : "❌ Mauvaise réponse"}</strong>
+          <div>${q.target.article} ${q.target.word} = <strong>${q.target.fr}</strong></div>
+        </div>
+        <button class="btn btn-primary" style="margin-top:12px;" onclick="nextQuiz()">Mot suivant →</button>
+      ` : ""}
+    </div>
+  `;
+}
+
+function answerQuiz(choiceId) {
+  const ok = choiceId === quizState.target.id;
+  haptic(ok);
+  const v = state.vocab.find(x => x.id === quizState.target.id);
+  if (v) v.mastery = ok ? Math.min(5, v.mastery + 1) : Math.max(1, v.mastery - 1);
+  quizState.answered = { ok };
+  saveState();
+  render();
+}
+function nextQuiz() { quizState = null; render(); }
+
+// =========================================================
+// 10. VUE RÉVISION FLASH (AXES C / D)
+// =========================================================
+function renderRevision() {
+  return `
+    <header>
+      <div class="logo" style="font-size:1.35rem;">Révision Flash</div>
+      <button class="icon-btn" onclick="navigate('home')">✕</button>
+    </header>
+    <div class="card">
+      <div class="level-badge" style="background:rgba(244,63,94,0.2);color:#fb7185;">Notions faibles (C / D)</div>
+      <p style="margin-top:10px;">Concentrez-vous sur vos mots les moins maîtrisés pour remonter votre moyenne vers A/B.</p>
+      <button class="btn btn-primary" onclick="quizState=null; navigate('quiz')">Lancer une série flash →</button>
+    </div>
+  `;
+}
+
+// =========================================================
+// 11. VUE RÉGLAGES — SAUVEGARDE / RESTAURATION
+// =========================================================
+function renderSettings() {
+  const lastStr = state.lastBackupDate
+    ? new Date(state.lastBackupDate).toLocaleDateString("fr-FR")
+    : "Jamais sauvegardé";
+  return `
+    <header>
+      <div class="logo" style="font-size:1.35rem;">Réglages</div>
+      <button class="icon-btn" onclick="navigate('home')">✕</button>
+    </header>
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:4px;">Sauvegarde & Restauration</div>
+      <div class="muted" style="margin-bottom:12px;">Dernière sauvegarde : <strong>${lastStr}</strong></div>
+      <button class="btn btn-primary" style="margin-bottom:10px;" onclick="exportBackup()">💾 Sauvegarder ma progression (.json)</button>
+      <label class="btn btn-secondary" style="display:block;text-align:center;">
+        📂 Restaurer une sauvegarde (.json)
+        <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+      </label>
+    </div>
+  `;
+}
+
+function exportBackup() {
+  state.lastBackupDate = new Date().toISOString();
+  saveState();
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `germain-backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  render();
+}
+
+function importBackup(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const data = JSON.parse(e.target.result);
+      state = { ...defaultState(), ...data };
+      saveState();
+      alert("Progression restaurée avec succès !");
+      navigate("home");
+    } catch {
+      alert("Fichier de sauvegarde invalide.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+// =========================================================
+// INITIALISATION & SERVICE WORKER
+// =========================================================
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+render();
+</script>
+</body>
+</html>
